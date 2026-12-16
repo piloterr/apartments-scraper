@@ -15,8 +15,8 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Apartments Property API](#apartments-property-api) | `/v2/apartments/property` | 2 | Extract a full Apartments.com rental listing from a property URL, including amenities, gallery, description, geolocation, and unit details via browser rendering. |
-| [Apartments Search API](#apartments-search-api) | `/v2/apartments/search` | 2 | Search Apartments.com rentals from a full city or browse URL and retrieve prices, photos, addresses, phone numbers, and pagination via browser rendering. |
+| [Apartments Property API](#apartments-property-api) | `/v2/apartments/property` | 200 | Extract a full Apartments.com rental listing from a property URL, including amenities, gallery, description, geolocation, and unit details via browser rendering. |
+| [Apartments Search API](#apartments-search-api) | `/v2/apartments/search` | 200 | Search Apartments.com rentals from a full city or browse URL and retrieve prices, photos, addresses, phone numbers, and pagination via browser rendering. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Extract a full Apartments.com rental listing from a property URL, including amenities, gallery, description, geolocation, and unit details via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/apartments/property` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/apartments/property` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -187,7 +187,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Apartments.com rentals from a full city or browse URL and retrieve prices, photos, addresses, phone numbers, and pagination via browser rendering.
 
-`GET | POST https://api.piloterr.com/v2/apartments/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/apartments/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -393,7 +393,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/apartments/property` **2**, `/v2/apartments/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/apartments/property` **200**, `/v2/apartments/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Apartments API return?
 
