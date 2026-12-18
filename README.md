@@ -8,15 +8,15 @@
 
 The **Piloterr Apartments Scraper API** lets you extract public data from Apartments as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Apartments Property API** — Extract a full Apartments.com rental listing from a property URL, including amenities, gallery, description, geolocation, and unit details via browser rendering.
-- **Apartments Search API** — Search Apartments.com rentals from a full city or browse URL and retrieve prices, photos, addresses, phone numbers, and pagination via browser rendering.
+- **Apartments Property API** — Apartments.com property API: get a rental listing from its URL, with photos, amenities, beds, baths, square footage, description, location and phone.
+- **Apartments Search API** — Search Apartments.com rentals from a city or search URL, with addresses, price ranges, photos, phone numbers, property type and pagination.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Apartments Property API](#apartments-property-api) | `/v2/apartments/property` | 200 | Extract a full Apartments.com rental listing from a property URL, including amenities, gallery, description, geolocation, and unit details via browser rendering. |
-| [Apartments Search API](#apartments-search-api) | `/v2/apartments/search` | 200 | Search Apartments.com rentals from a full city or browse URL and retrieve prices, photos, addresses, phone numbers, and pagination via browser rendering. |
+| [Apartments Property API](#apartments-property-api) | `/v2/apartments/property` | 200 | Apartments.com property API |
+| [Apartments Search API](#apartments-search-api) | `/v2/apartments/search` | 200 | Search Apartments.com rentals from a city or search URL, with addresses, price ranges, photos, phone numbers, property type and pagination. |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Apartments Property API
 
-Extract a full Apartments.com rental listing from a property URL, including amenities, gallery, description, geolocation, and unit details via browser rendering.
+Apartments.com property API: get a rental listing from its URL, with photos, amenities, beds, baths, square footage, description, location and phone.
 
 `GET | POST https://api.piloterr.com/v2/apartments/property` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -185,7 +185,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Apartments Search API
 
-Search Apartments.com rentals from a full city or browse URL and retrieve prices, photos, addresses, phone numbers, and pagination via browser rendering.
+Search Apartments.com rentals from a city or search URL, with addresses, price ranges, photos, phone numbers, property type and pagination.
 
 `GET | POST https://api.piloterr.com/v2/apartments/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
