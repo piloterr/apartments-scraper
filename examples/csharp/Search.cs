@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.apartments.com/new-york-ny/3");
+    "query=" + Uri.EscapeDataString("https://www.apartments.com/new-york-ny/");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/apartments/search?" + query);
 var body = await response.Content.ReadAsStringAsync();

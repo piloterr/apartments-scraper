@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'query' => 'https://www.apartments.com/new-york-ny/3',
+    'query' => 'https://www.apartments.com/new-york-ny/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/apartments/search?' . $params);

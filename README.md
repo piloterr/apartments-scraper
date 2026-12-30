@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Apartments Scraper API by Piloterr – scrape Apartments data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=apartments-scraper"><img src="images/banner.png" alt="Apartments Scraper API by Piloterr – scrape Apartments data as JSON" width="100%"></a>
 </p>
 
 # Apartments Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=apartments-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Apartments Scraper API** lets you extract public data from Apartments as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Apartments Property API** — Apartments.com property API: get a rental listing from its URL, with photos, amenities, beds, baths, square footage, description, location and phone.
-- **Apartments Search API** — Search Apartments.com rentals from a city or search URL, with addresses, price ranges, photos, phone numbers, property type and pagination.
+- **Apartments Property API** — Get one Apartments.com rental from its URL: rent, bedrooms, bathrooms, surface, amenities, photos, description, coordinates and phone.
+- **Apartments Search API** — Search Apartments.com rentals from a city or search page URL: addresses, prices by bedroom count, photos, phone numbers and pagination.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Apartments Property API](#apartments-property-api) | `/v2/apartments/property` | 200 | Apartments.com property API |
-| [Apartments Search API](#apartments-search-api) | `/v2/apartments/search` | 200 | Search Apartments.com rentals from a city or search URL, with addresses, price ranges, photos, phone numbers, property type and pagination. |
+| [Apartments Property API](#apartments-property-api) | `/v2/apartments/property` | 200 | Get one Apartments.com rental from its URL |
+| [Apartments Search API](#apartments-search-api) | `/v2/apartments/search` | 200 | Search Apartments.com rentals from a city or search page URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=apartments-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Apartments Property API
 
-Apartments.com property API: get a rental listing from its URL, with photos, amenities, beds, baths, square footage, description, location and phone.
+Get one Apartments.com rental from its URL: rent, bedrooms, bathrooms, surface, amenities, photos, description, coordinates and phone.
 
 `GET | POST https://api.piloterr.com/v2/apartments/property` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Apartments.com property API: get a rental listing from its URL, with photos, ame
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Apartments.com property listing URL. |
+| `query` | string | ✅ | Full Apartments.com property URL, ending with the listing identifier. |
 
 ### Python example
 
@@ -165,27 +165,27 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `image` | string |  |
-| `phone` | string |  |
-| `title` | string |  |
-| `units` | any[] |  |
-| `images` | string[] |  |
-| `address` | string |  |
-| `bedrooms` | string |  |
-| `amenities` | string[] |  |
-| `bathrooms` | string |  |
-| `rent_range` | string |  |
-| `description` | string |  |
-| `geolocation` | object |  |
+| `id` | string | Listing identifier on Apartments.com. |
+| `url` | string | Canonical URL of the listing. |
+| `image` | string | First photo URL. |
+| `phone` | string | Phone number shown for the listing. |
+| `title` | string | Name or street of the property. |
+| `units` | any[] | Floor plans, when the page lists them: name, rent, beds, baths, details and availability. |
+| `images` | string[] | Photo URLs of the property, in the order of the page. |
+| `address` | string | Address line shown on the page. |
+| `bedrooms` | string | Bedrooms as written on the page. |
+| `amenities` | string[] | Amenities listed on the page. |
+| `bathrooms` | string | Bathrooms as written on the page. |
+| `rent_range` | string | Monthly rent as written on the page. |
+| `description` | string | Description written for the listing. |
+| `geolocation` | object | latitude and longitude, or null. |
 | `geolocation.latitude` | number |  |
 | `geolocation.longitude` | number |  |
-| `square_feet` | string |  |
+| `square_feet` | string | Surface as written on the page. |
 
 ## Apartments Search API
 
-Search Apartments.com rentals from a city or search URL, with addresses, price ranges, photos, phone numbers, property type and pagination.
+Search Apartments.com rentals from a city or search page URL: addresses, prices by bedroom count, photos, phone numbers and pagination.
 
 `GET | POST https://api.piloterr.com/v2/apartments/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -193,7 +193,7 @@ Search Apartments.com rentals from a city or search URL, with addresses, price r
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Apartments.com search or city browse URL. |
+| `query` | string | ✅ | Full Apartments.com city or search page URL. The page number is part of the path. |
 
 ### Python example
 
@@ -206,7 +206,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/apartments/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.apartments.com/new-york-ny/3",
+        "query": "https://www.apartments.com/new-york-ny/",
     },
     timeout=120,
 )
@@ -248,7 +248,7 @@ type ApartmentsSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.apartments.com/new-york-ny/3",
+  "query": "https://www.apartments.com/new-york-ny/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/apartments/search?${params}`, {
@@ -269,7 +269,7 @@ POST https://api.piloterr.com/v2/apartments/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.apartments.com/new-york-ny/3"}
+{"query": "https://www.apartments.com/new-york-ny/"}
 ```
 </details>
 
@@ -330,7 +330,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: id, url, title, address, street_address, country_code, image, image_count, min_price, pricing, phone, property_type, has_virtual_tour and  |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].image` | string |  |
@@ -345,7 +345,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].property_type` | string |  |
 | `results[].street_address` | string |  |
 | `results[].has_virtual_tour` | boolean |  |
-| `pagination` | object |  |
+| `pagination` | object | total_count, current, has_next_page and next_url, when the page shows them. |
 | `pagination.current` | integer |  |
 | `pagination.next_url` | string |  |
 | `pagination.total_count` | integer |  |
@@ -378,7 +378,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Apartments plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Apartments plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=apartments-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -394,7 +394,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/apartments/property` **200**, `/v2/apartments/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/apartments/property` **200**, `/v2/apartments/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=apartments-scraper) for plans.
 
 ### What data does the Apartments API return?
 
@@ -433,20 +433,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=apartments-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=apartments-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=apartments-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=apartments-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Apartments is a trademark of its respective owner. This repository is not affiliated with or endorsed by Apartments. Examples are released under the MIT license.</sub>

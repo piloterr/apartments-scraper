@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node search.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.apartments.com/new-york-ny/3",
+  "query": "https://www.apartments.com/new-york-ny/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/apartments/search?${params}`, {
